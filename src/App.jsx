@@ -12,13 +12,11 @@ import {
   TypingIndicator
 } from "@chatscope/chat-ui-kit-react";
 
-
 export default function Chat() {
   const [messages, setMessages] = useState([])
   const [isTyping, setIsTyping] = useState(false);
 
   async function handleSend(text) {
-
     //display question
     const questionMessage = {
       message: text,
@@ -32,7 +30,7 @@ export default function Chat() {
       method: 'POST',
       headers: {
         "Content-Type": "application/json",
-        "Authorization": "Bearer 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",
+        "Authorization": `Bearer ${import.meta.env.VITE_GROQ_APIKEY}`,
       },
       body: JSON.stringify({
         model: "llama-3.3-70b-versatile",
